@@ -1,0 +1,110 @@
+[
+  {
+    "sku": "T01",
+    "model": "Складка",
+    "kind": "table",
+    "color": "Паприка",
+    "material": "Эмаль и плиссированная бумага",
+    "width_mm": 340,
+    "height_mm": 380,
+    "price_rub": 12400,
+    "stock": 8,
+    "image": "T01.webp"
+  },
+  {
+    "sku": "P02",
+    "model": "Орбита",
+    "kind": "pendant",
+    "color": "Графит",
+    "material": "Алюминий и матовое стекло",
+    "width_mm": 560,
+    "height_mm": 270,
+    "price_rub": 18900,
+    "stock": 12,
+    "image": "P02.webp"
+  },
+  {
+    "sku": "F03",
+    "model": "Ореол",
+    "kind": "floor",
+    "color": "Олива",
+    "material": "Латунь и опаловое стекло",
+    "width_mm": 610,
+    "height_mm": 1420,
+    "price_rub": 32900,
+    "stock": 4,
+    "image": "F03.webp"
+  },
+  {
+    "sku": "T04",
+    "model": "Купол",
+    "kind": "table",
+    "color": "Кобальт",
+    "material": "Сталь с глянцевой эмалью",
+    "width_mm": 360,
+    "height_mm": 340,
+    "price_rub": 14800,
+    "stock": 6,
+    "image": "T04.webp"
+  },
+  {
+    "sku": "P05",
+    "model": "Кокон",
+    "kind": "pendant",
+    "color": "Молочный",
+    "material": "Рисовая бумага и ротанг",
+    "width_mm": 520,
+    "height_mm": 430,
+    "price_rub": 9900,
+    "stock": 14,
+    "image": "P05.webp"
+  },
+  {
+    "sku": "F06",
+    "model": "Чаша",
+    "kind": "floor",
+    "color": "Бордо",
+    "material": "Лакированная сталь и латунь",
+    "width_mm": 620,
+    "height_mm": 1480,
+    "price_rub": 28500,
+    "stock": 0,
+    "image": "F06.webp"
+  },
+  {
+    "sku": "P07",
+    "model": "Ярус",
+    "kind": "pendant",
+    "color": "Корица",
+    "material": "Алюминий и латунь",
+    "width_mm": 480,
+    "height_mm": 320,
+    "price_rub": 21900,
+    "stock": 3,
+    "image": "P07.webp"
+  },
+  {
+    "sku": "F08",
+    "model": "Дуэт",
+    "kind": "floor",
+    "color": "Чёрный",
+    "material": "Сталь и матовое стекло",
+    "width_mm": 760,
+    "height_mm": 1560,
+    "price_rub": 34700,
+    "stock": 2,
+    "image": "F08.webp"
+  },
+  {
+    "sku": "T09",
+    "model": "Шарнир",
+    "kind": "table",
+    "color": "Шалфей",
+    "material": "Сталь с матовой эмалью",
+    "width_mm": 370,
+    "height_mm": 470,
+    "price_rub": 16200,
+    "stock": 0,
+    "image": "T09.webp"
+  }
+]

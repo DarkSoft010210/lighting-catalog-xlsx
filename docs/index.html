@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfcfa">
+  <title>Полутон — каталог света</title>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Полутон — каталог света из Excel">
+  <meta property="og:description" content="Соберите комплект, обновите цены и остатки из таблицы, скачайте расчёт. Демо работает прямо в браузере.">
+  <meta property="og:url" content="https://darksoft010210.github.io/lighting-catalog-xlsx/">
+  <meta property="og:image" content="https://darksoft010210.github.io/lighting-catalog-xlsx/share.jpg">
+  <meta property="og:image:alt" content="Каталог света «Полутон» и настольная лампа «Складка»">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="Демонстрационный каталог освещения. Соберите комплект, обновите прайс и выгрузите расчёт для проекта.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/Onest.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script type="module" src="shop.mjs"></script>
+</head>
+<body data-mode="preview">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="read" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5z"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 3v12M6 9l6-6 6 6"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m9 15 6-6M10 6l2-2a5.7 5.7 0 0 1 8 8l-2 2M14 18l-2 2a5.7 5.7 0 0 1-8-8l2-2"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M4 16v4h16v-4M12 3v12m-5-5 5 5 5-5"/></symbol>
+  </svg>
+  <header class="masthead wrap">
+    <a class="brand" href="./" aria-label="Полутон, все светильники">
+      <img src="mark.svg" width="36" height="36" alt="">полутон
+    </a>
+    <span class="caption">Демо каталога</span>
+    <button class="plain" id="prices" type="button" disabled>
+      <svg aria-hidden="true"><use href="#up"/></svg><span>Прайс</span>
+    </button>
+    <button id="selection" class="dark" type="button" disabled>
+      <svg aria-hidden="true"><use href="#read"/></svg>Подборка <span id="counter">0</span>
+    </button>
+  </header>
+  <main class="wrap">
+    <div class="heading">
+      <h1>Светильники<sup id="count"></sup></h1>
+      <label class="search">
+        <svg aria-hidden="true"><use href="#find"/></svg>
+        <input id="query" type="search" aria-label="Поиск светильников" placeholder="Модель, цвет или артикул" maxlength="64">
+      </label>
+    </div>
+    <div class="toolbar">
+      <div id="kinds" role="group" aria-label="Тип светильника">
+        <button type="button" data-kind="all" aria-pressed="true">Все</button>
+        <button type="button" data-kind="table" aria-pressed="false">Настольные</button>
+        <button type="button" data-kind="pendant" aria-pressed="false">Подвесные</button>
+        <button type="button" data-kind="floor" aria-pressed="false">Торшеры</button>
+      </div>
+      <label class="availability"><input type="checkbox" id="available">В наличии</label>
+      <label class="sort">
+        <select id="sort" aria-label="Сортировка">
+          <option value="curated">По коллекции</option>
+          <option value="price">Сначала дешевле</option>
+          <option value="reverse">Сначала дороже</option>
+          <option value="stock">По остатку</option>
+        </select>
+        <svg aria-hidden="true"><use href="#down"/></svg>
+      </label>
+    </div>
+    <div id="override" hidden>Действует пробный прайс в этой вкладке. <button class="text-button" id="restore">Вернуть исходные цены</button></div>
+    <p id="loading" role="status">Загружаем коллекцию…</p>
+    <div id="gallery"></div>
+    <section id="empty" hidden>
+      <h2>Подходящих моделей нет</h2>
+      <p>Попробуйте другой запрос или посмотрите всю коллекцию.</p>
+      <button id="clear" class="dark">Сбросить фильтры</button>
+    </section>
+    <noscript>Для поиска и подбора включите JavaScript.</noscript>
+  </main>
+  <footer class="wrap">
+    <div><strong>Как проверить каталог</strong>
+      <p>Добавьте светильники в подборку и скачайте расчёт. В разделе «Прайс» можно проверить, как обновятся цены и остатки.</p>
+    </div>
+    <div>
+      <p id="disclosure">Демонстрационные модели и цены. Заявки остаются в браузере.</p>
+      <a href="https://github.com/DarkSoft010210/lighting-catalog-xlsx">Код, модели и импорт Excel</a>
+    </div>
+  </footer>
+
+  <dialog id="detail" aria-labelledby="model">
+    <button type="button" class="icon close" data-dismiss aria-label="Закрыть карточку"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+    <div class="detail-body">
+      <img id="photo" width="960" height="1056" alt="">
+      <section>
+        <p id="type"></p>
+        <h2 id="model"></h2>
+        <p id="price"></p>
+        <dl id="spec"></dl>
+        <p id="inventory"></p>
+        <button type="button" class="dark full" id="include"></button>
+        <button type="button" class="plain full" id="share-product"><svg aria-hidden="true"><use href="#link"/></svg>Ссылка на модель</button>
+        <p class="feedback" role="status" id="model-feedback"></p>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog id="basket" class="sheet" aria-labelledby="list-title">
+    <div class="sheet-top"><h2 id="list-title">Подборка</h2>
+      <button class="icon" data-dismiss aria-label="Закрыть подборку"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+    </div>
+    <p id="list-hint"></p>
+    <div id="lines"></div>
+    <div id="list-actions" hidden>
+      <div class="sum"><span>Сумма</span><strong id="sum"></strong></div>
+      <div class="pair">
+        <button type="button" class="plain" id="share"><svg aria-hidden="true"><use href="#link"/></svg>Ссылка</button>
+        <button type="button" class="plain" id="download"><svg aria-hidden="true"><use href="#file"/></svg>Скачать CSV</button>
+      </div>
+      <form id="request">
+        <label id="contact-field" hidden>Почта для ответа
+          <input type="email" name="contact" maxlength="180" placeholder="buyer@example.test" autocomplete="off" disabled>
+        </label>
+        <button id="submit" class="dark full" type="submit">Сформировать заявку</button>
+        <p id="request-note"></p>
+      </form>
+      <p id="result" role="status"></p>
+      <button id="payload" type="button" class="plain full" hidden>Скачать заявку в JSON</button>
+    </div>
+    <button class="text-button" data-dismiss id="back">Продолжить подбор</button>
+  </dialog>
+
+  <dialog id="price-list" class="sheet" aria-labelledby="price-title">
+    <div class="sheet-top"><h2 id="price-title">Обновить прайс</h2>
+      <button class="icon" data-dismiss aria-label="Закрыть прайс"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+    </div>
+    <p>Проверьте изменения до применения. Прайс действует только в этой вкладке до перезагрузки. Файлы обрабатываются на устройстве.</p>
+    <button type="button" id="sample" class="dark full">Проверить пример</button>
+    <div class="upload">
+      <label for="file-input">Или выберите свой Excel или CSV</label>
+      <input id="file-input" type="file" accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+      <p>До 1 МБ. Нужны столбцы sku, price_rub и stock. В Excel оставьте один лист без формул. Для CSV используйте UTF-8.</p>
+      <a href="updates.csv" download>Скачать пример CSV</a>
+      <a href="prices.xlsx" download>Скачать прайс Excel</a>
+    </div>
+    <div id="diff" aria-live="polite"></div>
+    <button id="apply" type="button" class="dark full" hidden>Применить изменения</button>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>
